@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>PTT 西洽版爬蟲</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        h1 { color: #444; }
+        form { margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 8px; border: 1px solid #ddd; }
+        th { background: #eee; }
+        tr:hover { background: #fafafa; }
+        input, select { padding: 5px; }
+        button { padding: 5px 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>PTT 西洽版爬蟲</h1>
+    <form method="POST">
+        <label>子主題：</label>
+        <select name="subtopic">
+            <option value="">-- 全部 --</option>
+            <option value="閒聊">閒聊</option>
+            <option value="情報">情報</option>
+            <option value="問題">問題</option>
+            <option value="心得">心得</option>
+            <option value="原神">原神</option>
+            <option value="崩鐵">崩鐵</option>
+            <option value="妮姬">妮姬</option>
+        </select>
+        <label>關鍵字搜尋</label>
+        <textarea name="keyword"></textarea>
+        &nbsp;&nbsp;
+        <label>爬取頁數：</label>
+        <select name="pages">
+            <option value="3">3 頁</option>
+            <option value="5">5 頁</option>
+            <option value="7">7 頁</option>
+            <option value="10">10 頁</option>
+        </select>
+        &nbsp;&nbsp;
+        <button type="submit">開始爬取</button>
+        <label>排序：</label>
+        <select name="order">
+            <option value="date">日期</option>
+            <option value="sentiment">情緒</option>
+        </select>
+    </form>
+
+    {% if data %}
+    <table>
+        <tr>
+            <th>作者</th>
+            <th>日期</th>
+            <th>標題</th>
+            <th>連結</th>
+            <th>情緒反應</th>
+        </tr>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.author }}</td>
+            <td>{{ row.date }}</td>
+            <td>{{ row.title }}</td>
+            <td><a href="{{ row.link }}" target="_blank">前往</a></td>
+            <td>{{row.sentiment}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+
+    {% if stats %}
+    <p>
+        正面：{{ stats["正面"] }} 篇｜
+        負面：{{ stats["負面"] }} 篇｜
+        中立：{{ stats["中立"] }} 篇
+    </p>
+    {% endif %}
+
+</body>
+</html>
